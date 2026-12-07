@@ -1,4 +1,4 @@
-"""Canonical domain layer for the Universal Opportunity Intake pipeline."""
+"""Canonical domain layer for universal opportunity intake and execution."""
 
 from .adapters import SAMGovClient, SAMGovSource, normalize_sam_record
 from .domain import (
@@ -10,6 +10,29 @@ from .domain import (
     QualificationDecision,
     QualificationStatus,
     to_primitive,
+)
+from .execution import (
+    EXECUTION_PLAN_SCHEMA_VERSION,
+    ApprovalRequirement,
+    ExecutionPlan,
+    ExecutionPlanStatus,
+    ExecutionPolicy,
+    ExecutionStep,
+    ExecutionStepKind,
+)
+from .execution_record import (
+    EXECUTION_RECORD_SCHEMA_VERSION,
+    ExecutionArtifact,
+    ExecutionEvent,
+    ExecutionEventStore,
+    ExecutionEventType,
+    ExecutionOutcome,
+    ExecutionOutcomeStatus,
+    ExecutionRecorder,
+    ExecutionRun,
+    ExecutionRunStatus,
+    InMemoryExecutionEventStore,
+    derive_status,
 )
 from .graph import (
     MISSION_GRAPH_SCHEMA_VERSION,
@@ -35,11 +58,29 @@ from .pipeline import (
 from .sources import OpportunitySource, SourceMetadata, collect_normalized
 
 __all__ = [
+    "ApprovalRequirement",
     "ArtifactSink",
     "DailyIntakeResult",
     "ENGINE_VERSION",
+    "EXECUTION_PLAN_SCHEMA_VERSION",
+    "EXECUTION_RECORD_SCHEMA_VERSION",
     "EvidenceAssessment",
     "EvidencePacket",
+    "ExecutionArtifact",
+    "ExecutionEvent",
+    "ExecutionEventStore",
+    "ExecutionEventType",
+    "ExecutionOutcome",
+    "ExecutionOutcomeStatus",
+    "ExecutionPlan",
+    "ExecutionPlanStatus",
+    "ExecutionPolicy",
+    "ExecutionRecorder",
+    "ExecutionRun",
+    "ExecutionRunStatus",
+    "ExecutionStep",
+    "ExecutionStepKind",
+    "InMemoryExecutionEventStore",
     "IntakeArtifactBundle",
     "JsonDirectoryArtifactSink",
     "MISSION_GRAPH_SCHEMA_VERSION",
@@ -62,6 +103,7 @@ __all__ = [
     "build_mission_candidate",
     "build_mission_graph",
     "collect_normalized",
+    "derive_status",
     "normalize_sam_record",
     "to_primitive",
 ]

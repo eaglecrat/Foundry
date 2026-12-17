@@ -265,7 +265,25 @@ class ExecutionRecorder:
             status=initial_status,
             created_at=timestamp,
         )
-        self.store.create_run(run)
+        try:
+            self.store.create_run(run)
+        except ValueError:
+            # Stable run IDs make plan intake replayable. A duplicate is safe only
+            # when the stored run belongs to the exact same domain identities.
+            try:
+                existing = self.store.get_run(run.execution_run_id)
+            except KeyError:
+                raise
+            if (
+                existing.execution_plan_id != run.execution_plan_id
+                or existing.mission_candidate_id != run.mission_candidate_id
+                or existing.opportunity_id != run.opportunity_id
+            ):
+                raise ValueError(
+                    f"execution run ID collision with different plan identity: {run.execution_run_id}"
+                )
+            return existing
+
         self.append_event(
             run.execution_run_id,
             ExecutionEventType.PLAN_CREATED,
